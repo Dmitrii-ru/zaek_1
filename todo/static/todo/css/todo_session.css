@@ -58,3 +58,48 @@ ul {
   color: white;
   background: black;
 }
+
+/* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
+@media (max-width: 768px) {
+    /* Календарь на всю ширину */
+    .calendar {
+        width: 100% !important;
+        font-size: 14px; /* Чуть увеличиваем шрифт */
+    }
+
+    /* Убираем лишние отступы у контейнера, чтобы использовать всё пространство */
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+        max-width: 100%;
+    }
+
+    /* Кнопки навигации (месяцы) делаем пошире и растягиваем на весь ряд */
+    .row.text-center > .col-4 {
+        padding: 2px;
+    }
+    .row.text-center .btn-dark {
+        font-size: 12px;
+        padding: 5px 2px;
+        width: 100%;
+    }
+
+    /* Колонки с задачами ("Незавершенные" и "Завершенные") ставим друг под другом */
+    .left_col {
+        border-right: none;
+        border-bottom: 2px solid black;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Делаем шрифт задач чуть крупнее и читабельнее */
+    .col h2, .col h3 {
+        font-size: 1.2rem;
+        word-wrap: break-word; /* Чтобы длинные слова не вылезали за экран */
+    }
+
+    /* Форма добавления задачи на всю ширину */
+    .input_ses, input[type="text"] {
+        width: 100% !important;
+    }
+}

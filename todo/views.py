@@ -53,8 +53,9 @@ def TodoSessionView(request, **kwargs):
     return render(request, 'todo/todo_session.html', context)
 
 
+@login_required
 def TodoDelReplaceSessionView(request, **kwargs):
-    ust = UserSessionToDo(request)
+    ust = UserTodoDB(request)  # <-- ИСПРАВЛЕНО: было UserSessionToDo
     post_date = request.POST
     print(post_date)
     if request.method == 'POST':
@@ -63,4 +64,3 @@ def TodoDelReplaceSessionView(request, **kwargs):
         elif request.POST.get('del'):
             ust.replace_del(kwargs['slug_day'], post_date['del'].split(','))
     return redirect('todo_session_app:todo_session_day', kwargs['slug_day'])
-

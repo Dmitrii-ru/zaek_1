@@ -221,20 +221,22 @@ class UserTodoDB:
         TodoTask.objects.create(user=self.user, date=d, text=todo_text, is_closed=False)
 
     def replace_del(self, day_str, post_data, rep=False):
-        # post_data приходит в виде списка: ['текст задачи', 'actual'] или ['текст задачи', 'close']
         todo_text = post_data[0]
         old_status = post_data[1]
+
+        from datetime import date
         d = date.fromisoformat(day_str)
 
-        # Ищем задачу
+        # Ищем задачу в базе данных
         task = TodoTask.objects.filter(user=self.user, date=d, text=todo_text).first()
+
         if task:
             if rep:
-                # Переключаем статус
+                # Переключаем статус (если было False, станет True, и наоборот)
                 task.is_closed = not task.is_closed
                 task.save()
             else:
-                # Удаляем
+                # Удаляем из базы
                 task.delete()
 
     # Заглушки для календаря (чтобы не падал)
